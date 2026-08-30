@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_factory_machine_list" model="ir.ui.view">
+        <field name="name">factory.machine.list</field>
+        <field name="model">factory.machine</field>
+        <field name="arch" type="xml">
+            <list decoration-success="status=='running'" decoration-warning="status=='maintenance'"
+                  decoration-danger="status=='breakdown'" decoration-muted="status=='inactive'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="manufacturer"/>
+                <field name="status" widget="badge"
+                       decoration-success="status=='running'"
+                       decoration-warning="status=='maintenance'"
+                       decoration-danger="status=='breakdown'"
+                       decoration-muted="status=='inactive'"/>
+                <field name="next_maintenance_date"/>
+                <field name="total_downtime_hours" sum="Total Downtime"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_factory_machine_kanban" model="ir.ui.view">
+        <field name="name">factory.machine.kanban</field>
+        <field name="model">factory.machine</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="status"/>
+                <field name="department_id"/>
+                <field name="total_downtime_hours"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div><field name="code"/></div>
+                            <div t-if="record.department_id.value"><field name="department_id"/></div>
+                            <div>Downtime: <field name="total_downtime_hours"/> hrs</div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_factory_machine_form" model="ir.ui.view">
+        <field name="name">factory.machine.form</field>
+        <field name="model">factory.machine</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_set_running" string="Set Running" type="object"
+                            class="btn-primary" invisible="status == 'running'"/>
+                    <button name="action_set_maintenance" string="Set Under Maintenance" type="object"
+                            invisible="status == 'maintenance'"/>
+                    <button name="action_set_breakdown" string="Set Breakdown" type="object"
+                            invisible="status == 'breakdown'"/>
+                    <button name="action_set_inactive" string="Set Inactive" type="object"
+                            invisible="status == 'inactive'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="running,maintenance,breakdown,inactive"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_requests" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="request_count" widget="statinfo" string="Requests"/>
+                        </button>
+                        <button name="action_view_breakdowns" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="breakdown_count" widget="statinfo" string="Breakdowns"/>
+                        </button>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Machine Name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="department_id"/>
+                            <field name="manufacturer"/>
+                        </group>
+                        <group>
+                            <field name="purchase_date"/>
+                            <field name="next_maintenance_date"/>
+                            <field name="total_downtime_hours"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Maintenance Schedules">
+                            <field name="schedule_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="maintenance_type"/>
+                                    <field name="frequency_days"/>
+                                    <field name="last_date"/>
+                                    <field name="next_date"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Maintenance Requests">
+                            <field name="request_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="maintenance_type"/>
+                                    <field name="request_date"/>
+                                    <field name="technician_id"/>
+                                    <field name="state"/>
+                                    <field name="total_cost"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Breakdowns">
+                            <field name="breakdown_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="report_date"/>
+                                    <field name="severity"/>
+                                    <field name="state"/>
+                                    <field name="downtime_hours"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_factory_machine_search" model="ir.ui.view">
+        <field name="name">factory.machine.search</field>
+        <field name="model">factory.machine</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="department_id"/>
+                <filter string="Running" name="filter_running" domain="[('status','=','running')]"/>
+                <filter string="Under Maintenance" name="filter_maintenance" domain="[('status','=','maintenance')]"/>
+                <filter string="Breakdown" name="filter_breakdown" domain="[('status','=','breakdown')]"/>
+                <filter string="Inactive" name="filter_inactive" domain="[('status','=','inactive')]"/>
+                <separator string="Group By"/>
+                <group>
+                    <filter string="Department" name="group_department" context="{'group_by':'department_id'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_factory_machine" model="ir.actions.act_window">
+        <field name="name">Machines</field>
+        <field name="res_model">factory.machine</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_factory_machine_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first machine
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_factory_maintenance_root"
+              name="Machine Maintenance"
+              sequence="60"/>
+
+    <menuitem id="menu_machine_list"
+              name="Machines"
+              parent="menu_factory_maintenance_root"
+              action="action_factory_machine"
+              sequence="10"/>
+
+    <menuitem id="menu_factory_maintenance_operations"
+              name="Operations"
+              parent="menu_factory_maintenance_root"
+              sequence="20"/>
+
+    <menuitem id="menu_maintenance_request"
+              name="Maintenance Requests"
+              parent="menu_factory_maintenance_operations"
+              action="action_maintenance_request"
+              sequence="10"/>
+
+    <menuitem id="menu_machine_breakdown"
+              name="Breakdowns"
+              parent="menu_factory_maintenance_operations"
+              action="action_machine_breakdown"
+              sequence="20"/>
+
+    <menuitem id="menu_maintenance_schedule"
+              name="Schedules"
+              parent="menu_factory_maintenance_operations"
+              action="action_maintenance_schedule"
+              sequence="30"/>
+
+    <menuitem id="menu_maintenance_configuration"
+              name="Configuration"
+              parent="menu_factory_maintenance_root"
+              sequence="30"/>
+
+    <menuitem id="menu_maintenance_spare_part"
+              name="Spare Parts"
+              parent="menu_maintenance_configuration"
+              action="action_maintenance_spare_part"
+              sequence="10"/>
+
+</odoo>

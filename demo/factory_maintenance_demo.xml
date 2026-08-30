@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Departments -->
+    <record id="dept_spinning" model="hr.department">
+        <field name="name">Spinning</field>
+    </record>
+    <record id="dept_weaving" model="hr.department">
+        <field name="name">Weaving</field>
+    </record>
+    <record id="dept_dyeing" model="hr.department">
+        <field name="name">Dyeing &amp; Finishing</field>
+    </record>
+    <record id="dept_maint_workshop" model="hr.department">
+        <field name="name">Maintenance Workshop</field>
+    </record>
+
+    <!-- Technicians -->
+    <record id="emp_karim" model="hr.employee">
+        <field name="name">Md. Karim Hossain</field>
+        <field name="department_id" ref="dept_maint_workshop"/>
+        <field name="job_title">Senior Maintenance Technician</field>
+    </record>
+    <record id="emp_malek" model="hr.employee">
+        <field name="name">Abdul Malek</field>
+        <field name="department_id" ref="dept_maint_workshop"/>
+        <field name="job_title">Electrical Technician</field>
+    </record>
+    <record id="emp_rafiq" model="hr.employee">
+        <field name="name">Rafiqul Islam</field>
+        <field name="department_id" ref="dept_maint_workshop"/>
+        <field name="job_title">Mechanical Technician</field>
+    </record>
+    <record id="emp_sohel" model="hr.employee">
+        <field name="name">Sohel Rana</field>
+        <field name="department_id" ref="dept_maint_workshop"/>
+        <field name="job_title">Junior Technician</field>
+    </record>
+
+    <!-- Machines -->
+    <record id="machine_ring_frame_1" model="factory.machine">
+        <field name="name">Ring Frame - 1</field>
+        <field name="code">RF-101</field>
+        <field name="department_id" ref="dept_spinning"/>
+        <field name="manufacturer">Rieter</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1825)).strftime('%Y-%m-%d')"/>
+        <field name="status">running</field>
+    </record>
+
+    <record id="machine_ring_frame_2" model="factory.machine">
+        <field name="name">Ring Frame - 2</field>
+        <field name="code">RF-102</field>
+        <field name="department_id" ref="dept_spinning"/>
+        <field name="manufacturer">Rieter</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1825)).strftime('%Y-%m-%d')"/>
+        <field name="status">running</field>
+    </record>
+
+    <record id="machine_carding_1" model="factory.machine">
+        <field name="name">Carding Machine - 1</field>
+        <field name="code">CD-201</field>
+        <field name="department_id" ref="dept_spinning"/>
+        <field name="manufacturer">Trützschler</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1460)).strftime('%Y-%m-%d')"/>
+        <field name="status">running</field>
+    </record>
+
+    <record id="machine_carding_2" model="factory.machine">
+        <field name="name">Carding Machine - 2</field>
+        <field name="code">CD-202</field>
+        <field name="department_id" ref="dept_spinning"/>
+        <field name="manufacturer">Trützschler</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1460)).strftime('%Y-%m-%d')"/>
+        <field name="status">maintenance</field>
+    </record>
+
+    <record id="machine_draw_frame_1" model="factory.machine">
+        <field name="name">Draw Frame - 1</field>
+        <field name="code">DF-301</field>
+        <field name="department_id" ref="dept_spinning"/>
+        <field name="manufacturer">Rieter</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1095)).strftime('%Y-%m-%d')"/>
+        <field name="status">running</field>
+    </record>
+
+    <record id="machine_simplex_1" model="factory.machine">
+        <field name="name">Simplex (Speed Frame) - 1</field>
+        <field name="code">SX-401</field>
+        <field name="department_id" ref="dept_spinning"/>
+        <field name="manufacturer">Toyota</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=2190)).strftime('%Y-%m-%d')"/>
+        <field name="status">breakdown</field>
+    </record>
+
+    <record id="machine_winding_1" model="factory.machine">
+        <field name="name">Winding Machine - 1</field>
+        <field name="code">WD-501</field>
+        <field name="department_id" ref="dept_spinning"/>
+        <field name="manufacturer">Murata</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=900)).strftime('%Y-%m-%d')"/>
+        <field name="status">running</field>
+    </record>
+
+    <record id="machine_warping_1" model="factory.machine">
+        <field name="name">Warping Machine - 1</field>
+        <field name="code">WP-601</field>
+        <field name="department_id" ref="dept_weaving"/>
+        <field name="manufacturer">Karl Mayer</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1200)).strftime('%Y-%m-%d')"/>
+        <field name="status">running</field>
+    </record>
+
+    <record id="machine_airjet_loom_1" model="factory.machine">
+        <field name="name">Air Jet Loom - 1</field>
+        <field name="code">AJ-701</field>
+        <field name="department_id" ref="dept_weaving"/>
+        <field name="manufacturer">Toyota</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1600)).strftime('%Y-%m-%d')"/>
+        <field name="status">running</field>
+    </record>
+
+    <record id="machine_airjet_loom_2" model="factory.machine">
+        <field name="name">Air Jet Loom - 2</field>
+        <field name="code">AJ-702</field>
+        <field name="department_id" ref="dept_weaving"/>
+        <field name="manufacturer">Toyota</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1600)).strftime('%Y-%m-%d')"/>
+        <field name="status">breakdown</field>
+    </record>
+
+    <record id="machine_dyeing_1" model="factory.machine">
+        <field name="name">Dyeing Machine - 1</field>
+        <field name="code">DY-801</field>
+        <field name="department_id" ref="dept_dyeing"/>
+        <field name="manufacturer">Thies</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=800)).strftime('%Y-%m-%d')"/>
+        <field name="status">maintenance</field>
+    </record>
+
+    <record id="machine_stenter_1" model="factory.machine">
+        <field name="name">Stenter Machine - 1</field>
+        <field name="code">ST-901</field>
+        <field name="department_id" ref="dept_dyeing"/>
+        <field name="manufacturer">Bruckner</field>
+        <field name="purchase_date" eval="(datetime.now() - timedelta(days=1000)).strftime('%Y-%m-%d')"/>
+        <field name="status">running</field>
+    </record>
+
+    <!-- Maintenance Schedules -->
+    <record id="sched_rf101" model="maintenance.schedule">
+        <field name="name">Ring Frame 1 - Monthly Preventive</field>
+        <field name="machine_id" ref="machine_ring_frame_1"/>
+        <field name="maintenance_type">preventive</field>
+        <field name="frequency_days">30</field>
+        <field name="last_date" eval="(datetime.now() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="sched_cd201" model="maintenance.schedule">
+        <field name="name">Carding 1 - Quarterly Overhaul</field>
+        <field name="machine_id" ref="machine_carding_1"/>
+        <field name="maintenance_type">preventive</field>
+        <field name="frequency_days">45</field>
+        <field name="last_date" eval="(datetime.now() - timedelta(days=50)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="sched_df301" model="maintenance.schedule">
+        <field name="name">Draw Frame 1 - Bi-monthly Check</field>
+        <field name="machine_id" ref="machine_draw_frame_1"/>
+        <field name="maintenance_type">preventive</field>
+        <field name="frequency_days">60</field>
+        <field name="last_date" eval="(datetime.now() - timedelta(days=10)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="sched_ajl701" model="maintenance.schedule">
+        <field name="name">Air Jet Loom 1 - Monthly Preventive</field>
+        <field name="machine_id" ref="machine_airjet_loom_1"/>
+        <field name="maintenance_type">preventive</field>
+        <field name="frequency_days">30</field>
+        <field name="last_date" eval="(datetime.now() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="sched_dy801" model="maintenance.schedule">
+        <field name="name">Dyeing 1 - Annual Overhaul</field>
+        <field name="machine_id" ref="machine_dyeing_1"/>
+        <field name="maintenance_type">preventive</field>
+        <field name="frequency_days">90</field>
+        <field name="last_date" eval="(datetime.now() - timedelta(days=2)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <!-- Breakdowns -->
+    <record id="breakdown_sx401" model="machine.breakdown">
+        <field name="machine_id" ref="machine_simplex_1"/>
+        <field name="report_date" eval="(datetime.now() - timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="reported_by" ref="base.user_admin"/>
+        <field name="severity">high</field>
+        <field name="state">under_repair</field>
+        <field name="description">Spindle drive motor tripping repeatedly, machine stopped.</field>
+    </record>
+
+    <record id="breakdown_ajl702" model="machine.breakdown">
+        <field name="machine_id" ref="machine_airjet_loom_2"/>
+        <field name="report_date" eval="(datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="reported_by" ref="base.user_admin"/>
+        <field name="severity">critical</field>
+        <field name="state">reported</field>
+        <field name="description">Main motor bearing seized, loom completely stopped.</field>
+    </record>
+
+    <record id="breakdown_wd501_resolved" model="machine.breakdown">
+        <field name="machine_id" ref="machine_winding_1"/>
+        <field name="report_date" eval="(datetime.now() - timedelta(days=20)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="reported_by" ref="base.user_admin"/>
+        <field name="severity">medium</field>
+        <field name="state">resolved</field>
+        <field name="resolution_date" eval="(datetime.now() - timedelta(days=19, hours=19)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="description">Yarn breakage sensor malfunction causing false stops.</field>
+    </record>
+
+    <!-- Maintenance Requests -->
+    <record id="req_sx401_emergency" model="maintenance.request">
+        <field name="machine_id" ref="machine_simplex_1"/>
+        <field name="breakdown_id" ref="breakdown_sx401"/>
+        <field name="maintenance_type">emergency</field>
+        <field name="priority">3</field>
+        <field name="technician_id" ref="emp_malek"/>
+        <field name="request_date" eval="(datetime.now() - timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="start_date" eval="(datetime.now() - timedelta(days=2, hours=-1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">in_progress</field>
+        <field name="description">Spindle drive motor tripping repeatedly, machine stopped.</field>
+    </record>
+
+    <record id="req_ajl702_emergency" model="maintenance.request">
+        <field name="machine_id" ref="machine_airjet_loom_2"/>
+        <field name="breakdown_id" ref="breakdown_ajl702"/>
+        <field name="maintenance_type">emergency</field>
+        <field name="priority">3</field>
+        <field name="technician_id" ref="emp_rafiq"/>
+        <field name="request_date" eval="(datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">assigned</field>
+        <field name="description">Main motor bearing seized, loom completely stopped.</field>
+    </record>
+
+    <record id="req_cd202_preventive" model="maintenance.request">
+        <field name="machine_id" ref="machine_carding_2"/>
+        <field name="maintenance_type">preventive</field>
+        <field name="priority">1</field>
+        <field name="technician_id" ref="emp_karim"/>
+        <field name="request_date" eval="(datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="start_date" eval="(datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">in_progress</field>
+        <field name="description">Scheduled card clothing replacement and cleaning.</field>
+    </record>
+
+    <record id="req_dy801_preventive" model="maintenance.request">
+        <field name="machine_id" ref="machine_dyeing_1"/>
+        <field name="maintenance_type">preventive</field>
+        <field name="priority">1</field>
+        <field name="technician_id" ref="emp_sohel"/>
+        <field name="request_date" eval="(datetime.now() - timedelta(hours=6)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">assigned</field>
+        <field name="description">Annual overhaul - jet nozzle and pump inspection.</field>
+    </record>
+
+    <record id="req_wd501_done" model="maintenance.request">
+        <field name="machine_id" ref="machine_winding_1"/>
+        <field name="breakdown_id" ref="breakdown_wd501_resolved"/>
+        <field name="maintenance_type">corrective</field>
+        <field name="priority">2</field>
+        <field name="technician_id" ref="emp_malek"/>
+        <field name="request_date" eval="(datetime.now() - timedelta(days=20)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="start_date" eval="(datetime.now() - timedelta(days=20)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="end_date" eval="(datetime.now() - timedelta(days=19, hours=19)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">done</field>
+        <field name="labor_cost">1200.0</field>
+        <field name="description">Replaced yarn breakage sensor.</field>
+    </record>
+
+    <record id="req_rf101_draft" model="maintenance.request">
+        <field name="machine_id" ref="machine_ring_frame_1"/>
+        <field name="maintenance_type">preventive</field>
+        <field name="priority">1</field>
+        <field name="request_date" eval="(datetime.now() - timedelta(hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">draft</field>
+        <field name="description">Routine quarterly inspection request.</field>
+    </record>
+
+    <!-- Spare Parts Used -->
+    <record id="part_sx401_motor" model="maintenance.spare.part">
+        <field name="name">Spindle Drive Motor</field>
+        <field name="code">SPM-2200</field>
+        <field name="maintenance_request_id" ref="req_sx401_emergency"/>
+        <field name="quantity">1</field>
+        <field name="unit_cost">8500.0</field>
+    </record>
+
+    <record id="part_sx401_belt" model="maintenance.spare.part">
+        <field name="name">Drive Belt</field>
+        <field name="code">DB-45</field>
+        <field name="maintenance_request_id" ref="req_sx401_emergency"/>
+        <field name="quantity">2</field>
+        <field name="unit_cost">350.0</field>
+    </record>
+
+    <record id="part_wd501_sensor" model="maintenance.spare.part">
+        <field name="name">Yarn Break Sensor</field>
+        <field name="code">YBS-10</field>
+        <field name="maintenance_request_id" ref="req_wd501_done"/>
+        <field name="quantity">1</field>
+        <field name="unit_cost">2200.0</field>
+    </record>
+
+</odoo>

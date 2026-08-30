@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_maintenance_request_list" model="ir.ui.view">
+        <field name="name">maintenance.request.list</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state=='draft'" decoration-warning="state=='assigned'"
+                  decoration-primary="state=='in_progress'" decoration-success="state=='done'"
+                  decoration-muted="state=='cancelled'">
+                <field name="name"/>
+                <field name="machine_id"/>
+                <field name="maintenance_type"/>
+                <field name="priority" widget="priority"/>
+                <field name="technician_id"/>
+                <field name="request_date"/>
+                <field name="total_cost" sum="Total Cost"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_maintenance_request_form" model="ir.ui.view">
+        <field name="name">maintenance.request.form</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_assign" string="Assign Technician" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start_repair" string="Start Repair" type="object"
+                            class="btn-primary" invisible="state != 'assigned'"/>
+                    <button name="action_complete" string="Mark Completed" type="object"
+                            class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('done','cancelled')"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,assigned,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="machine_id"/>
+                            <field name="maintenance_type"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="technician_id"/>
+                        </group>
+                        <group>
+                            <field name="request_date"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="duration_hours"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Describe the problem..."/>
+                    </group>
+                    <notebook>
+                        <page string="Spare Parts Used">
+                            <field name="spare_part_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_cost"/>
+                                    <field name="subtotal" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Cost">
+                            <group>
+                                <field name="labor_cost"/>
+                                <field name="spare_part_cost"/>
+                                <field name="total_cost"/>
+                            </group>
+                        </page>
+                        <page string="Related" invisible="not breakdown_id and not schedule_id">
+                            <group>
+                                <field name="breakdown_id"/>
+                                <field name="schedule_id"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_maintenance_request_search" model="ir.ui.view">
+        <field name="name">maintenance.request.search</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="machine_id"/>
+                <field name="technician_id"/>
+                <filter string="Draft" name="filter_draft" domain="[('state','=','draft')]"/>
+                <filter string="Assigned" name="filter_assigned" domain="[('state','=','assigned')]"/>
+                <filter string="In Progress" name="filter_in_progress" domain="[('state','=','in_progress')]"/>
+                <filter string="Completed" name="filter_done" domain="[('state','=','done')]"/>
+                <separator string="Group By"/>
+                <group>
+                    <filter string="Machine" name="group_machine" context="{'group_by':'machine_id'}"/>
+                    <filter string="Technician" name="group_technician" context="{'group_by':'technician_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by':'state'}"/>
+                    <filter string="Maintenance Type" name="group_type" context="{'group_by':'maintenance_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_maintenance_request_graph" model="ir.ui.view">
+        <field name="name">maintenance.request.graph</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="Maintenance Cost Analysis" type="bar">
+                <field name="machine_id"/>
+                <field name="total_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_maintenance_request_pivot" model="ir.ui.view">
+        <field name="name">maintenance.request.pivot</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Maintenance Cost Analysis">
+                <field name="machine_id" type="row"/>
+                <field name="request_date" interval="month" type="col"/>
+                <field name="total_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_maintenance_request" model="ir.actions.act_window">
+        <field name="name">Maintenance Requests</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+</odoo>

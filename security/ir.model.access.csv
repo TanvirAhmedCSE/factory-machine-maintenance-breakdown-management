@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_factory_machine_user,factory.machine.user,model_factory_machine,group_maintenance_user,1,1,1,0
+access_factory_machine_manager,factory.machine.manager,model_factory_machine,group_maintenance_manager,1,1,1,1
+access_maintenance_schedule_user,maintenance.schedule.user,model_maintenance_schedule,group_maintenance_user,1,1,1,0
+access_maintenance_schedule_manager,maintenance.schedule.manager,model_maintenance_schedule,group_maintenance_manager,1,1,1,1
+access_maintenance_request_user,maintenance.request.user,model_maintenance_request,group_maintenance_user,1,1,1,0
+access_maintenance_request_manager,maintenance.request.manager,model_maintenance_request,group_maintenance_manager,1,1,1,1
+access_machine_breakdown_user,machine.breakdown.user,model_machine_breakdown,group_maintenance_user,1,1,1,0
+access_machine_breakdown_manager,machine.breakdown.manager,model_machine_breakdown,group_maintenance_manager,1,1,1,1
+access_maintenance_spare_part_user,maintenance.spare.part.user,model_maintenance_spare_part,group_maintenance_user,1,1,1,0
+access_maintenance_spare_part_manager,maintenance.spare.part.manager,model_maintenance_spare_part,group_maintenance_manager,1,1,1,1

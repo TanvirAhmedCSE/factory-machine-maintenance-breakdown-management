@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_machine_breakdown_list" model="ir.ui.view">
+        <field name="name">machine.breakdown.list</field>
+        <field name="model">machine.breakdown</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="severity=='critical'" decoration-warning="severity=='high'">
+                <field name="name"/>
+                <field name="machine_id"/>
+                <field name="report_date"/>
+                <field name="severity" widget="badge"/>
+                <field name="state" widget="badge"/>
+                <field name="downtime_hours" sum="Total Downtime"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_machine_breakdown_form" model="ir.ui.view">
+        <field name="name">machine.breakdown.form</field>
+        <field name="model">machine.breakdown</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_maintenance_request" string="Create Maintenance Request"
+                            type="object" class="btn-primary" invisible="state != 'reported'"/>
+                    <button name="action_resolve" string="Mark Resolved" type="object"
+                            class="btn-primary" invisible="state != 'under_repair'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="reported,under_repair,resolved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_requests" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="maintenance_request_count" widget="statinfo" string="Requests"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="machine_id"/>
+                            <field name="reported_by"/>
+                            <field name="severity"/>
+                        </group>
+                        <group>
+                            <field name="report_date"/>
+                            <field name="resolution_date"/>
+                            <field name="downtime_hours"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="What happened?"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_machine_breakdown_search" model="ir.ui.view">
+        <field name="name">machine.breakdown.search</field>
+        <field name="model">machine.breakdown</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="machine_id"/>
+                <filter string="Reported" name="filter_reported" domain="[('state','=','reported')]"/>
+                <filter string="Under Repair" name="filter_under_repair" domain="[('state','=','under_repair')]"/>
+                <filter string="Resolved" name="filter_resolved" domain="[('state','=','resolved')]"/>
+                <separator string="Group By"/>
+                <group>
+                    <filter string="Machine" name="group_machine" context="{'group_by':'machine_id'}"/>
+                    <filter string="Severity" name="group_severity" context="{'group_by':'severity'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_machine_breakdown_graph" model="ir.ui.view">
+        <field name="name">machine.breakdown.graph</field>
+        <field name="model">machine.breakdown</field>
+        <field name="arch" type="xml">
+            <graph string="Downtime Analysis" type="bar">
+                <field name="machine_id"/>
+                <field name="downtime_hours" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_machine_breakdown_pivot" model="ir.ui.view">
+        <field name="name">machine.breakdown.pivot</field>
+        <field name="model">machine.breakdown</field>
+        <field name="arch" type="xml">
+            <pivot string="Downtime Analysis">
+                <field name="machine_id" type="row"/>
+                <field name="report_date" interval="month" type="col"/>
+                <field name="downtime_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_machine_breakdown" model="ir.actions.act_window">
+        <field name="name">Breakdowns</field>
+        <field name="res_model">machine.breakdown</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+</odoo>
